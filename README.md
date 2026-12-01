@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-essay-rubric-check-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-essay-rubric-check-hero-zh-light.webp" width="100%" alt="dsh-essay-rubric-check 配图：左列是插件名、两行价值句与「只列差异」的边界；右侧把一张作文评分表画成三条得分条——语言项 22 分超过该项分值 20（超出部分标为琥珀色），结构项给了 18 分但原文定位栏是空的；下方两条差异写明 ER-002 与 ER-004 的行号与字段，报告条把 issues[] 与 skipped[] 分开，结论留给阅卷人。">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-hero-zh-light.webp" width="100%" alt="dsh-essay-rubric-check 配图：左列是插件名、两行价值句与「只列差异」的边界；右侧把一张作文评分表画成三条得分条——语言项 22 分超过该项分值 20（超出部分标为琥珀色），结构项给了 18 分但原文定位栏是空的；下方两条差异写明 ER-002 与 ER-004 的行号与字段，报告条把 issues[] 与 skipped[] 分开，结论留给阅卷人。">
 </picture>
 
 # dsh-essay-rubric-check
@@ -40,7 +40,7 @@ dsh plugin --profile <name> add dsh-essay-rubric-check
 
 ## 它是什么
 
-![dsh-essay-rubric-check 真实终端运行](docs/assets/dsh-essay-rubric-check-demo.gif)
+![dsh-essay-rubric-check 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 
@@ -51,8 +51,8 @@ dsh plugin --profile <name> add dsh-essay-rubric-check
 适合教研员、语文教师与阅卷组：批量核对时把评分表导出为 JSON/YAML 交给它，原始文件只读，不改原件。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-essay-rubric-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-essay-rubric-check-flow-v5-light.svg" width="100%" alt="dsh-essay-rubric-check 结构图：左栏是作文评分表——student、rubricVersion、totalScore、fullScore 表头字段、三行评分项，以及标着 2026.1 的规则包；编号 ①–⑤ 钉在学生、序号、得分、评分项与原文定位这些单元格上，⑥ 钉在规则包的 ER-003 算式上；每个编号在右栏开出一张差异卡，写明规则、级别、作用域与「行号 + 字段」定位；ER-003 的算式仍指向占位字段 dimensionRef，因此不计算任何数、整条进 skipped；底部报告带把 issues[] 与 skipped[] 分开放，结论留给阅卷人。">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-flow-v5-light.svg" width="100%" alt="dsh-essay-rubric-check 结构图：左栏是作文评分表——student、rubricVersion、totalScore、fullScore 表头字段、三行评分项，以及标着 2026.1 的规则包；编号 ①–⑤ 钉在学生、序号、得分、评分项与原文定位这些单元格上，⑥ 钉在规则包的 ER-003 算式上；每个编号在右栏开出一张差异卡，写明规则、级别、作用域与「行号 + 字段」定位；ER-003 的算式仍指向占位字段 dimensionRef，因此不计算任何数、整条进 skipped；底部报告带把 issues[] 与 skipped[] 分开放，结论留给阅卷人。">
 </picture>
 
 ## 三步上手

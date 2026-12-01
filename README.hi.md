@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-essay-rubric-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-essay-rubric-check-hero-en-light.webp" width="100%" alt="dsh-essay-rubric-check हीरो: बाईं ओर प्लगइन का नाम और मूल्य-पंक्तियाँ; दाईं ओर रूब्रिक शीट तीन स्कोर-बार के रूप में — भाषा को अधिकतम 20 के मुकाबले 22 अंक (अतिरिक्त भाग एम्बर रंग में) और संरचना में अंक हैं पर उद्धरण-खाना खाली है; नीचे दो निष्कर्ष ER-002 और ER-004 को पंक्ति व स्तंभ के साथ बताते हैं, और रिपोर्ट पट्टी issues[] तथा skipped[] को अलग रखती है और निर्णय समीक्षक के पास छोड़ती है।">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-hero-en-light.webp" width="100%" alt="dsh-essay-rubric-check हीरो: बाईं ओर प्लगइन का नाम और मूल्य-पंक्तियाँ; दाईं ओर रूब्रिक शीट तीन स्कोर-बार के रूप में — भाषा को अधिकतम 20 के मुकाबले 22 अंक (अतिरिक्त भाग एम्बर रंग में) और संरचना में अंक हैं पर उद्धरण-खाना खाली है; नीचे दो निष्कर्ष ER-002 और ER-004 को पंक्ति व स्तंभ के साथ बताते हैं, और रिपोर्ट पट्टी issues[] तथा skipped[] को अलग रखती है और निर्णय समीक्षक के पास छोड़ती है।">
 </picture>
 
 # dsh-essay-rubric-check
@@ -45,11 +45,11 @@ dsh plugin --profile <name> add dsh-essay-rubric-check
 शिक्षण-शोधकर्ताओं, चीनी भाषा के शिक्षकों और जाँच दलों के लिए: बैच जाँच के लिए शीट को JSON/YAML में निर्यात करें; मूल फ़ाइल केवल-पढ़ने योग्य है और कभी बदली नहीं जाती।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-essay-rubric-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-essay-rubric-check-flow-v5-light.svg" width="100%" alt="dsh-essay-rubric-check संरचना: एक रूब्रिक शीट जिसमें student, rubricVersion, totalScore और fullScore हेडर-खाने, तीन कसौटी-पंक्तियाँ और 2026.1 नियम-पैक हैं; पिन 1–5 student, criterionNo, score, criterion और evidenceQuote खानों पर लगे हैं और पिन 6 नियम-पैक के ER-003 व्यंजक पर; हर पिन दाईं ओर एक कार्ड खोलता है जिसमें नियम, गंभीरता, दायरा और पंक्ति + स्तंभ वाला लोकेटर है; ER-003 का व्यंजक अब भी प्लेसहोल्डर dimensionRef की ओर इशारा करता है, इसलिए कुछ भी जोड़ा नहीं जाता और वह skipped में दर्ज होता है; रिपोर्ट पट्टी issues[] और skipped[] को अलग रखती है और निर्णय समीक्षक के पास छोड़ती है।">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-flow-v5-light.svg" width="100%" alt="dsh-essay-rubric-check संरचना: एक रूब्रिक शीट जिसमें student, rubricVersion, totalScore और fullScore हेडर-खाने, तीन कसौटी-पंक्तियाँ और 2026.1 नियम-पैक हैं; पिन 1–5 student, criterionNo, score, criterion और evidenceQuote खानों पर लगे हैं और पिन 6 नियम-पैक के ER-003 व्यंजक पर; हर पिन दाईं ओर एक कार्ड खोलता है जिसमें नियम, गंभीरता, दायरा और पंक्ति + स्तंभ वाला लोकेटर है; ER-003 का व्यंजक अब भी प्लेसहोल्डर dimensionRef की ओर इशारा करता है, इसलिए कुछ भी जोड़ा नहीं जाता और वह skipped में दर्ज होता है; रिपोर्ट पट्टी issues[] और skipped[] को अलग रखती है और निर्णय समीक्षक के पास छोड़ती है।">
 </picture>
 
-![dsh-essay-rubric-check का असली टर्मिनल रन](docs/assets/dsh-essay-rubric-check-demo.gif)
+![dsh-essay-rubric-check का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 

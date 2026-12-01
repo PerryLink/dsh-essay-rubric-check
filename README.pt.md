@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-essay-rubric-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-essay-rubric-check-hero-en-light.webp" width="100%" alt="Imagem de capa do dsh-essay-rubric-check: à esquerda o nome do plugin e as frases de valor; à direita uma folha de rubrica desenhada como três barras de pontuação — Língua obtém 22 contra um máximo de 20 (o excesso marcado em âmbar) e Estrutura tem pontuação mas a célula de citação está vazia; abaixo, dois achados indicam ER-002 e ER-004 com linha e coluna, e a faixa de relatório separa issues[] e skipped[] e deixa a conclusão para o revisor.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-hero-en-light.webp" width="100%" alt="Imagem de capa do dsh-essay-rubric-check: à esquerda o nome do plugin e as frases de valor; à direita uma folha de rubrica desenhada como três barras de pontuação — Língua obtém 22 contra um máximo de 20 (o excesso marcado em âmbar) e Estrutura tem pontuação mas a célula de citação está vazia; abaixo, dois achados indicam ER-002 e ER-004 com linha e coluna, e a faixa de relatório separa issues[] e skipped[] e deixa a conclusão para o revisor.">
 </picture>
 
 # dsh-essay-rubric-check
@@ -45,11 +45,11 @@ Registra uma ferramenta visível ao modelo, `essay_rubric_check`: o material é 
 Feita para pesquisadores de ensino, professores de língua chinesa e equipes de correção: exporte a folha para JSON/YAML e verifique em lote; o arquivo original é somente leitura e nunca é modificado.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-essay-rubric-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-essay-rubric-check-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-essay-rubric-check: uma folha de rubrica com os campos de cabeçalho student, rubricVersion, totalScore e fullScore, três linhas de critérios e o pacote de regras 2026.1; os alfinetes 1–5 marcam as células student, criterionNo, score, criterion e evidenceQuote, e o 6 marca a expressão de ER-003 no pacote de regras; cada alfinete abre à direita um cartão com a regra, a gravidade, o âmbito e um localizador de linha + coluna; a expressão de ER-003 ainda aponta para o marcador dimensionRef, por isso nada é somado e a regra aparece em skipped; a faixa de relatório separa issues[] e skipped[] e deixa a conclusão para o revisor.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-essay-rubric-check: uma folha de rubrica com os campos de cabeçalho student, rubricVersion, totalScore e fullScore, três linhas de critérios e o pacote de regras 2026.1; os alfinetes 1–5 marcam as células student, criterionNo, score, criterion e evidenceQuote, e o 6 marca a expressão de ER-003 no pacote de regras; cada alfinete abre à direita um cartão com a regra, a gravidade, o âmbito e um localizador de linha + coluna; a expressão de ER-003 ainda aponta para o marcador dimensionRef, por isso nada é somado e a regra aparece em skipped; a faixa de relatório separa issues[] e skipped[] e deixa a conclusão para o revisor.">
 </picture>
 
-![dsh-essay-rubric-check: execução real de terminal](docs/assets/dsh-essay-rubric-check-demo.gif)
+![dsh-essay-rubric-check: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-demo.gif)
 
 *Repetição animada de uma execução real registrada neste repositório.*
 

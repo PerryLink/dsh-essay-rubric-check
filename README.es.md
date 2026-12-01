@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-essay-rubric-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-essay-rubric-check-hero-en-light.webp" width="100%" alt="Imagen de portada de dsh-essay-rubric-check: a la izquierda el nombre del plugin y sus frases de valor; a la derecha una hoja de rúbrica dibujada como tres barras de puntuación — Lengua obtiene 22 frente a un máximo de 20 (el exceso marcado en ámbar) y Estructura tiene puntuación pero su celda de cita está vacía; abajo, dos hallazgos indican ER-002 y ER-004 con fila y columna, y la franja de informe separa issues[] y skipped[] y deja la conclusión al revisor.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-hero-en-light.webp" width="100%" alt="Imagen de portada de dsh-essay-rubric-check: a la izquierda el nombre del plugin y sus frases de valor; a la derecha una hoja de rúbrica dibujada como tres barras de puntuación — Lengua obtiene 22 frente a un máximo de 20 (el exceso marcado en ámbar) y Estructura tiene puntuación pero su celda de cita está vacía; abajo, dos hallazgos indican ER-002 y ER-004 con fila y columna, y la franja de informe separa issues[] y skipped[] y deja la conclusión al revisor.">
 </picture>
 
 # dsh-essay-rubric-check
@@ -45,11 +45,11 @@ Registra una herramienta visible para el modelo, `essay_rubric_check`: el materi
 Pensada para investigadores didácticos, profesores de lengua china y equipos de corrección: exporta la hoja a JSON/YAML para verificar por lotes; el archivo original es de solo lectura y nunca se modifica.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-essay-rubric-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-essay-rubric-check-flow-v5-light.svg" width="100%" alt="Estructura de dsh-essay-rubric-check: una hoja de rúbrica con sus campos de cabecera student, rubricVersion, totalScore y fullScore, tres filas de criterios y el paquete de reglas 2026.1; las chinchetas 1–5 marcan las celdas de student, criterionNo, score, criterion y evidenceQuote, y la 6 marca la expresión de ER-003 en el paquete de reglas; cada chincheta abre a la derecha una tarjeta con la regla, la gravedad, el ámbito y un localizador de fila + columna; la expresión de ER-003 sigue apuntando al marcador dimensionRef, así que no se suma nada y la regla aparece en skipped; la franja de informe separa issues[] y skipped[] y deja la conclusión al revisor.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-flow-v5-light.svg" width="100%" alt="Estructura de dsh-essay-rubric-check: una hoja de rúbrica con sus campos de cabecera student, rubricVersion, totalScore y fullScore, tres filas de criterios y el paquete de reglas 2026.1; las chinchetas 1–5 marcan las celdas de student, criterionNo, score, criterion y evidenceQuote, y la 6 marca la expresión de ER-003 en el paquete de reglas; cada chincheta abre a la derecha una tarjeta con la regla, la gravedad, el ámbito y un localizador de fila + columna; la expresión de ER-003 sigue apuntando al marcador dimensionRef, así que no se suma nada y la regla aparece en skipped; la franja de informe separa issues[] y skipped[] y deja la conclusión al revisor.">
 </picture>
 
-![dsh-essay-rubric-check: ejecución real de terminal](docs/assets/dsh-essay-rubric-check-demo.gif)
+![dsh-essay-rubric-check: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-demo.gif)
 
 *Repetición animada de una ejecución real registrada en este repositorio.*
 

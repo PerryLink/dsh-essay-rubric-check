@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-essay-rubric-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-essay-rubric-check-hero-en-light.webp" width="100%" alt="dsh-essay-rubric-check hero: the plugin name and value lines on the left; on the right a rubric sheet drawn as three score bars — Language scores 22 against a max of 20 (the overshoot marked amber) and Structure carries a score while its quote cell is blank; two findings below name ER-002 and ER-004 with row and column, and the report strip keeps issues[] and skipped[] apart, leaving the verdict to the reviewer.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-hero-en-light.webp" width="100%" alt="dsh-essay-rubric-check hero: the plugin name and value lines on the left; on the right a rubric sheet drawn as three score bars — Language scores 22 against a max of 20 (the overshoot marked amber) and Structure carries a score while its quote cell is blank; two findings below name ER-002 and ER-004 with row and column, and the report strip keeps issues[] and skipped[] apart, leaving the verdict to the reviewer.">
 </picture>
 
 # dsh-essay-rubric-check
@@ -47,8 +47,8 @@ It registers one model-facing tool, `essay_rubric_check`: the material is JSON o
 Built for teaching researchers, Chinese-language teachers, and marking teams: export the rubric sheet to JSON/YAML for batch checking; the original file is read-only and never modified.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-essay-rubric-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-essay-rubric-check-flow-v5-light.svg" width="100%" alt="dsh-essay-rubric-check structure: a rubric sheet with its student, rubricVersion, totalScore and fullScore header fields, three criterion rows and the 2026.1 rule pack; pins 1–5 sit on the student, criterionNo, score, criterion and evidenceQuote cells, and pin 6 sits on the rule pack's ER-003 expression; each pin opens a card on the right with the rule, severity, scope and a row + column locator; ER-003's expression still points at the placeholder dimensionRef, so nothing is summed and it is listed in skipped; the report band keeps issues[] and skipped[] apart and leaves the verdict to the reviewer.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-flow-v5-light.svg" width="100%" alt="dsh-essay-rubric-check structure: a rubric sheet with its student, rubricVersion, totalScore and fullScore header fields, three criterion rows and the 2026.1 rule pack; pins 1–5 sit on the student, criterionNo, score, criterion and evidenceQuote cells, and pin 6 sits on the rule pack's ER-003 expression; each pin opens a card on the right with the rule, severity, scope and a row + column locator; ER-003's expression still points at the placeholder dimensionRef, so nothing is summed and it is listed in skipped; the report band keeps issues[] and skipped[] apart and leaves the verdict to the reviewer.">
 </picture>
 
 ## Three-step setup
@@ -119,7 +119,7 @@ The tool is named `essay_rubric_check`. It reads a rubric sheet shaped as "stude
 
 ### Examples
 
-![dsh-essay-rubric-check: real terminal run](docs/assets/dsh-essay-rubric-check-demo.gif)
+![dsh-essay-rubric-check: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 
