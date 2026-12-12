@@ -11,7 +11,7 @@
 
 Uma ferramenta de verificação de folhas de pontuação para pesquisadores de ensino, professores de língua chinesa e equipes de correção: lê o cabeçalho do aluno mais uma linha por critério, verifica completude, aritmética, rastro de evidência, unicidade dos números de critério e atribuição da folha, e lista as diferenças sem decidir nada pelo revisor.
 
-Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

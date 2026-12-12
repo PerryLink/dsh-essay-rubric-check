@@ -7,13 +7,13 @@
 
 # dsh-essay-rubric-check
 
-Current version `0.2.14`.
+Current version `0.2.15`.
 
 **Turn one essay rubric sheet into a point-by-point list of what is inconsistent — which row, which field, what is missing, and how to fix it.**
 
 A rubric scoring-sheet checker for teaching researchers, Chinese-language teachers, and marking teams: it reads the student header plus one row per criterion, checks completeness, arithmetic, quotation evidence, criterion-number uniqueness, and sheet ownership, and lists differences without deciding anything for the reviewer.
 
-Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Last verified on DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
