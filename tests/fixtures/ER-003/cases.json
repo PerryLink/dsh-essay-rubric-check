@@ -1,16 +1,5 @@
 {
   "ruleId": "ER-003",
-  "configure": {
-    "ER-003": {
-      "expression": {
-        "op": "sum",
-        "fields": [
-          "score"
-        ]
-      },
-      "tolerance": 0.01
-    }
-  },
   "pairs": [
     {
       "name": "expected-state",
@@ -23,6 +12,22 @@
     {
       "name": "difference-present",
       "material": "ER-003-unsafe.json",
+      "expect": {
+        "ruleId": "ER-003",
+        "count": 1
+      }
+    },
+    {
+      "name": "multirow-expected-state",
+      "material": "ER-003-multirow-compliant.json",
+      "expect": {
+        "ruleId": "ER-003",
+        "count": 0
+      }
+    },
+    {
+      "name": "multirow-difference-present",
+      "material": "ER-003-multirow-unsafe.json",
       "expect": {
         "ruleId": "ER-003",
         "count": 1
