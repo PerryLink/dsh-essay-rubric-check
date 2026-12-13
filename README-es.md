@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-hero-en-light.webp" width="100%" alt="Imagen de portada de dsh-essay-rubric-check: a la izquierda el nombre del plugin y sus frases de valor; a la derecha una hoja de rúbrica dibujada como tres barras de puntuación — Lengua obtiene 22 frente a un máximo de 20 (el exceso marcado en ámbar) y Estructura tiene puntuación pero su celda de cita está vacía; abajo, dos hallazgos indican ER-002 y ER-004 con fila y columna, y la franja de informe separa issues[] y skipped[] y deja la conclusión al revisor.">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-essay-rubric-check: la llamada essay_rubric_check expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y el informe de salida real">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>essay_rubric_check</code> — la ruta absoluta de la hoja de rúbrica de muestra como entrada y el informe Markdown real de la herramienta como salida (el aviso ER-001 por las celdas criterion y levelDesc vacías de la fila 1). La sesión es un fixture construido a partir de la salida real de la herramienta y cargado por el host, no un mockup.</sub>
 
 # dsh-essay-rubric-check
 
-Versión actual `0.2.18`。
+Versión actual `0.2.19`。
 
 **Convierte una hoja de rúbrica de ensayo en una lista punto por punto de lo que no cuadra: qué fila, qué columna, qué falta y cómo corregirlo.**
 
@@ -327,6 +326,8 @@ pnpm pack
 ```
 
 El plugin está **dirigido por datos**: `src/model.ts` declara la forma de la tabla, el kit compartido aporta el lector y el motor de comprobación, y el paquete de reglas declara cada comprobación. `node ../scripts/sync-shared.mjs dsh-essay-rubric-check` copia el kit compartido de `../_shared` a `src/shared/`; vuelva a ejecutarlo tras cada cambio compartido.
+
+El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-essay-rubric-check-tool-card-2026-12-13.png`: la salida real de la herramienta sobre la muestra incluida en `samples/quickstart` se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos.
 
 `pnpm run check:readmes` mantiene los cinco README con el mismo número de secciones, el mismo comando de instalación y las mismas claves de configuración. Las figuras se generan con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (portada en WebP clara y oscura, diagrama de estructura en SVG claro y oscuro) y pueden regenerarse en cualquier momento.
 

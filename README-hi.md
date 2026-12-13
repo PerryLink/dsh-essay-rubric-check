@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-hero-en-light.webp" width="100%" alt="dsh-essay-rubric-check हीरो: बाईं ओर प्लगइन का नाम और मूल्य-पंक्तियाँ; दाईं ओर रूब्रिक शीट तीन स्कोर-बार के रूप में — भाषा को अधिकतम 20 के मुकाबले 22 अंक (अतिरिक्त भाग एम्बर रंग में) और संरचना में अंक हैं पर उद्धरण-खाना खाली है; नीचे दो निष्कर्ष ER-002 और ER-004 को पंक्ति व स्तंभ के साथ बताते हैं, और रिपोर्ट पट्टी issues[] तथा skipped[] को अलग रखती है और निर्णय समीक्षक के पास छोड़ती है।">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-tool-card-2026-12-13.png" width="100%" alt="dsh-essay-rubric-check का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में essay_rubric_check कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल की वास्तविक आउटपुट रिपोर्ट">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>essay_rubric_check</code> टूल-परिणाम का Web UI रेंडर — इनपुट में नमूना रूब्रिक शीट का निरपेक्ष पाथ और आउटपुट में टूल की वास्तविक Markdown जाँच रिपोर्ट (पंक्ति 1 के खाली criterion और levelDesc के लिए ER-001 warn)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-essay-rubric-check
 
-वर्तमान संस्करण `0.2.18`।
+वर्तमान संस्करण `0.2.19`।
 
 **निबंध की रूब्रिक शीट की हर असंगति की सूची बनाएँ — कौन-सी पंक्ति, कौन-सा खाना, क्या छूटा और कैसे सुधारें।**
 
@@ -327,6 +326,8 @@ pnpm pack
 ```
 
 प्लगइन **डेटा-चालित** है: `src/model.ts` तालिका का आकार घोषित करता है, साझा किट पाठक और जाँच-इंजन देता है, और नियम-पैक हर जाँच घोषित करता है। `node ../scripts/sync-shared.mjs dsh-essay-rubric-check` `../_shared` का साझा किट `src/shared/` में कॉपी करता है; हर साझा बदलाव के बाद इसे दोबारा चलाएँ।
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-essay-rubric-check-tool-card-2026-12-13.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 `pnpm run check:readmes` पाँचों README को एक ही खंड-संख्या, एक ही इंस्टॉल कमांड और एक ही कॉन्फ़िगरेशन-कुंजियों पर रखता है। चित्र [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से बनते हैं (हीरो हल्का/गहरा WebP, संरचना-आरेख हल्का/गहरा SVG) और कभी भी दोबारा बनाए जा सकते हैं।
 
