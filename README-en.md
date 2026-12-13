@@ -7,7 +7,7 @@
 
 # dsh-essay-rubric-check
 
-Current version `0.2.17`.
+Current version `0.2.18`.
 
 **Turn one essay rubric sheet into a point-by-point list of what is inconsistent — which row, which field, what is missing, and how to fix it.**
 
@@ -119,9 +119,9 @@ The tool is named `essay_rubric_check`. It reads a rubric sheet shaped as "stude
 
 ### Examples
 
-![dsh-essay-rubric-check: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-demo.gif)
+![dsh-essay-rubric-check: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 **Tool** `essay_rubric_check`
 
