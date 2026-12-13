@@ -52,7 +52,7 @@ dsh plugin --profile <name> add dsh-essay-rubric-check
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-flow-v5-light.svg" width="100%" alt="dsh-essay-rubric-check 结构图：左栏是作文评分表——student、rubricVersion、totalScore、fullScore 表头字段、三行评分项，以及标着 2026.1 的规则包；编号 ①–⑤ 钉在学生、序号、得分、评分项与原文定位这些单元格上，⑥ 钉在规则包的 ER-003 算式上；每个编号在右栏开出一张差异卡，写明规则、级别、作用域与「行号 + 字段」定位；ER-003 的算式仍指向占位字段 dimensionRef，因此不计算任何数、整条进 skipped；底部报告带把 issues[] 与 skipped[] 分开放，结论留给阅卷人。">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-flow-v5-light.svg" width="100%" alt="dsh-essay-rubric-check 结构图：左栏是作文评分表——student、rubricVersion、totalScore、fullScore 表头字段、三行评分项，以及标着 2026.1 的规则包；编号 ①–⑤ 钉在学生、序号、得分、评分项与原文定位这些单元格上，⑥ 钉在规则包的 ER-003 算式上；每个编号在右栏开出一张差异卡，写明规则、级别、作用域与「行号 + 字段」定位；ER-003 的算式按明细行得分求和后与表头总分核对；底部报告带把 issues[] 与 skipped[] 分开放，结论留给阅卷人。">
 </picture>
 
 ## 三步上手
@@ -89,7 +89,7 @@ dsh plugin --profile <name> add dsh-essay-rubric-check
    node samples/quickstart/run.mjs
    ```
 
-   样例 `ER-001-unsafe.json` 的期望结果是 1 条 warn、1 条 skipped（`ER-003` 未配置，见「FAQ」）。
+   样例 `ER-001-unsafe.json` 的期望结果是 1 条 warn、0 条 skipped（`ER-003` 对明细行「得分」求和后与表头「总分」核对，样例的合计是对的；见「FAQ」）。
 
 **卸载**：`dsh plugin --profile web remove dsh-essay-rubric-check`（或从 profile patch 删掉该行）。
 
@@ -116,7 +116,7 @@ dsh plugin --profile <name> add dsh-essay-rubric-check
 |---|---|---|---|
 | `ER-001` | 评分项及其等级描述至少填写一项 | warn | principle |
 | `ER-002` | 得分不超过该项分值 | warn | principle |
-| `ER-003` | 各评分项得分合计等于量表总分（出厂默认未配置） | warn | principle |
+| `ER-003` | 各评分项得分合计等于量表总分（按明细行「得分」求和后与表头「总分」核对） | warn | principle |
 | `ER-004` | 给出得分的评分项留下原文定位 | warn | principle |
 | `ER-005` | 评分项序号唯一 | warn | principle |
 | `ER-006` | 表头声明学生与量表版本 | warn | principle |
@@ -153,7 +153,7 @@ dsh plugin --profile <name> add dsh-essay-rubric-check
 | 你会问 | 它怎么答 |
 |---|---|
 | 某一项的得分超过了该项写明的分值，会怎样？ | `ER-002` 比较 `score` 与 `maxScore`，得分超过该项分值的行会被报出。它只比较这两个数，不判断这个分数与这篇作文是否相称：本插件看不到作文本身。 |
-| 为什么合计那条规则出现在 `skipped` 里，什么都不报？ | `ER-003` 出厂即有意留白：算式指向占位字段 `dimensionRef`，因此不加总任何数，本条报告自己进了 `skipped`。把本机构量表的维度字段填进 `expression.fields`，或改为按明细行求和并与表头总分核对，它就会执行。本插件不替使用方假定总分的构成。 |
+| 合计那条规则怎么算总分？ | `ER-003` 把每个评分项明细行的「得分」（`score`）跨行求和，再与表头的「总分」（`totalScore`）比较，容忍偏差 0.01；不一致就报一条 warn。它不替使用方假定量表怎么划分维度，只看材料里能解析出的合计。材料没有可解析的「得分」列、或表头没有可解析的「总分」时，本条会把原因写进 `skipped`，而不是静默通过。 |
 | 量表里两行用了同一个评分项序号。 | `ER-005` 会报出 `criterionNo` 的重复值，因为重复会让一个评分项看起来登记了两次。比较时忽略空白字符。同一维度分档打分是正常情形：请给每一档不同的序号，或停用本条。 |
 | 某一项打了分，却没有摘录学生原句作为定位。 | `ER-004` 会报出该行：只有在 `score` 已填写时，它才要求 `evidenceQuote`。它核对定位栏是否填写，不核对所引原文是否真的出自该作文——编得像样的引文能通过本插件。 |
 | 评分项名称与等级描述两栏都是空的。 | `ER-001` 要求一行至少填写 `criterion` 与 `levelDesc` 之一，两栏皆空的行会被报出。它只核对是否填了其中之一，不判断量表的分项设置是否科学、等级描述是否恰当。 |
@@ -210,9 +210,8 @@ rows:
 <details>
 <summary>规则级参数（改规则包，不改 Config）</summary>
 
-- `ER-003` `expression` —— **必须先配置才会做事。** 二选一：列出本机构量表的维度字段
-  （`{ "op": "sum", "fields": ["contentScore", "languageScore"] }`），或按明细行求和并对照表头总分；
-  出厂算式指向占位字段，不计算任何数。
+- `ER-003` `check` —— 出厂按**明细行求和**核对：把每行的 `score` 跨行相加，再与表头 `totalScore` 比较，容忍偏差 0.01。
+  若本机构量表的列名不同，改规则包里的 `field` / `headerField`；没有可解析的「得分」列或表头「总分」时本条进 `skipped`。
 - `ER-002` `leftField` / `rightField` / `relation` —— 比较关系，默认 `score <= maxScore`。
 - `ER-004` `conditionField` / `requiredFields` —— 什么条件下要求留下原文定位。
 
@@ -239,9 +238,9 @@ profile patch 覆盖示例：
 </details>
 
 <details>
-<summary>为什么 `ER-003` 在 `skipped` 里？是不是漏算了？</summary>
+<summary>`ER-003` 怎么核对合计？</summary>
 
-不是漏算，是刻意留白。总分由哪些行相加取决于本机构量表怎么划分维度（内容／结构／语言／书写，或其他分法），所以出厂算式指向占位字段 `dimensionRef`，**不计算任何数**，并如实报告自己进了 `skipped`。把 `expression.fields` 改成本机构量表的维度字段，或改为按明细行求和并与表头总分核对，它就会执行。**本插件不替使用方假定总分的构成。**
+`ER-003` 把每个评分项明细行的「得分」（`score`）跨行求和，再与表头的「总分」（`totalScore`）比较，容忍偏差 0.01；不一致就报一条 warn。它不假设量表怎么划分维度，只看材料里能解析出的那个合计。材料没有可解析的「得分」列、或表头没有可解析的「总分」时，本条会把原因写进 `skipped`，而不是静默通过。
 
 </details>
 
@@ -268,7 +267,7 @@ profile patch 覆盖示例：
 
 ## 故障排查
 
-- **`ER-003` 报告自己 skipped。** 它的算式仍指向占位字段。配置维度字段或明细行求和形态——插件不会替你假定总分的构成。
+- **`ER-003` 报告自己 skipped。** 材料里找不到可解析的「得分」列或表头「总分」。把规则包的 `field` / `headerField` 指向本机构量表的列名。
 - **`ER-004` 放过了一条编造的引文。** 它只核对引文是否**存在**，从不核对是否出现在作文里；比较需要作文，而插件看不到。
 - **`ER-004` 在某个本不需要引文的评分项上报错。** 停用该规则，或把该评分项拆成独立量表。
 - **`ER-002` 在得分正好等于满分时报错。** 相等是允许的；报错意味着得分更大。
@@ -282,7 +281,7 @@ profile patch 覆盖示例：
 - **只看评分表，不看作答。** `ER-002` 只比较两个数，不判断分数与作文是否相称；`ER-004` 只核对定位栏是否填写，不核对引文真伪。这两条能力边界是本插件最重要的限制。
 - **不判合规、不认定责任、不替代审核人。** 报告只列出材料内部可以逐条指认的差异，并始终携带免责声明；结论留给评分者与阅卷质量管理。
 - **引文状态逐条不同，且多数尚未取得原文。** 规则包在每条 `excerpt` 里如实写明“该条文本未取得”，并按证据封顶：`derived-from-principle` 最高 `warn`，`institutional-configuration` 最高 `info`，只有 `direct` 才允许 `error`。测试断言没有任何规则声称拥有它并不拥有的引文；取得真实条款后应替换 `excerpt` 并把 `kind` 提升为 `direct`。
-- **`ER-003` 默认不计算总分。** 出厂表达式指向占位字段 `dimensionRef`；不配置就不会有合计核对，且会在 `skipped` 中明说，而不是静默通过。
+- **`ER-003` 只核对它能读到的算术。** 它把明细行得分求和后与表头总分比较（容忍偏差 0.01）；读不到得分列或总分的材料，本条进 `skipped`，而不是静默通过。
 - **空问题列表不等于“没问题”。** 每条无法执行的检查都会出现在 `skipped` 并写明原因；规则要求列表未设置时，规则报告自己 `skipped`，而不是当作通过。
 - **加载期校验。** 摘录不足八个字符、严重级与依据类型不匹配的规则库会在加载期失败，不会产出一份看起来很有底气的报告。
 - **只读与本地。** 只读输入文件，不写回原件；无网络请求、无遥测、不调用模型。

@@ -4,6 +4,10 @@
 
 ## [0.2.18] - 2026-12-13
 
+### Fixed
+
+- Docs: sync the quickstart golden and the five-language READMEs with the `8b72bbd` ER-003 change — the rule now sums the criterion `score` cells against the header `totalScore`, so the sample reports `skippedCount: 0`; the golden, the inline expectation, the FAQ, the rule table, the troubleshooting and security bullets, and the image alt text no longer claim ER-003 is skipped by default. Adds `tests/quickstart-golden.test.ts` so the committed golden is covered by `pnpm test`, and adds the missing "current version" lines to the Spanish, Portuguese and Hindi READMEs (`0.2.18`).
+
 ### Changed
 
 - Image assets are now labelled as **Illustrative mockup** (frames rendered from real command output, not screenshots): README captions/alt text were corrected, and `capture.json`/`screenshots.json` record the illustrative flag. No code/API change.

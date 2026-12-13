@@ -7,6 +7,8 @@
 
 # dsh-essay-rubric-check
 
+Versión actual `0.2.18`。
+
 **Convierte una hoja de rúbrica de ensayo en una lista punto por punto de lo que no cuadra: qué fila, qué columna, qué falta y cómo corregirlo.**
 
 Una herramienta de verificación de hojas de puntuación para investigadores didácticos, profesores de lengua china y equipos de corrección: lee la cabecera del estudiante más una fila por criterio, comprueba la completitud, la aritmética, el rastro de evidencia, la unicidad de los números de criterio y la atribución de la hoja, y enumera las diferencias sin decidir nada por el revisor.
@@ -46,7 +48,7 @@ Pensada para investigadores didácticos, profesores de lengua china y equipos de
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-flow-v5-light.svg" width="100%" alt="Estructura de dsh-essay-rubric-check: una hoja de rúbrica con sus campos de cabecera student, rubricVersion, totalScore y fullScore, tres filas de criterios y el paquete de reglas 2026.1; las chinchetas 1–5 marcan las celdas de student, criterionNo, score, criterion y evidenceQuote, y la 6 marca la expresión de ER-003 en el paquete de reglas; cada chincheta abre a la derecha una tarjeta con la regla, la gravedad, el ámbito y un localizador de fila + columna; la expresión de ER-003 sigue apuntando al marcador dimensionRef, así que no se suma nada y la regla aparece en skipped; la franja de informe separa issues[] y skipped[] y deja la conclusión al revisor.">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-flow-v5-light.svg" width="100%" alt="Estructura de dsh-essay-rubric-check: una hoja de rúbrica con sus campos de cabecera student, rubricVersion, totalScore y fullScore, tres filas de criterios y el paquete de reglas 2026.1; las chinchetas 1–5 marcan las celdas de student, criterionNo, score, criterion y evidenceQuote, y la 6 marca la expresión de ER-003 en el paquete de reglas; cada chincheta abre a la derecha una tarjeta con la regla, la gravedad, el ámbito y un localizador de fila + columna; la expresión de ER-003 suma las puntuaciones de las filas y las compara con el total de la cabecera; la franja de informe separa issues[] y skipped[] y deja la conclusión al revisor.">
 </picture>
 
 ![dsh-essay-rubric-check: mockup ilustrativo (salida real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-demo.gif)
@@ -87,7 +89,7 @@ Pensada para investigadores didácticos, profesores de lengua china y equipos de
    node samples/quickstart/run.mjs
    ```
 
-   Se espera que el ejemplo `ER-001-unsafe.json` produzca 1 warn y 1 skipped (`ER-003` no está configurada; véase FAQ).
+   Se espera que el ejemplo `ER-001-unsafe.json` produzca 1 warn y 0 skipped (`ER-003` suma las puntuaciones de las filas y las compara con el total de la cabecera, que en este ejemplo es correcto; véase FAQ).
 
 **Desinstalar**: `dsh plugin --profile web remove dsh-essay-rubric-check` (o elimina la fila del patch del perfil).
 
@@ -114,7 +116,7 @@ La herramienta se llama `essay_rubric_check`. Lee una hoja con forma de «cabece
 |---|---|---|---|
 | `ER-001` | el criterio y su descripción de nivel están registrados | warn | principle |
 | `ER-002` | una puntuación no supera el máximo del criterio | warn | principle |
-| `ER-003` | los criterios suman la puntuación de la rúbrica (sin configurar por defecto) | warn | principle |
+| `ER-003` | la suma de puntuaciones de los criterios iguala la puntuación de la rúbrica (suma de filas contra el total de la cabecera) | warn | principle |
 | `ER-004` | un criterio puntuado deja una cita textual | warn | principle |
 | `ER-005` | los números de criterio son únicos | warn | principle |
 | `ER-006` | la hoja declara su estudiante y su versión de rúbrica | warn | principle |
@@ -151,7 +153,7 @@ La herramienta se llama `essay_rubric_check`. Lee una hoja con forma de «cabece
 | Usted pregunta | Qué responde |
 |---|---|
 | Un criterio lleva una puntuación superior al máximo escrito para él. ¿Qué ocurre? | `ER-002` compara `score` con `maxScore` e informa de la fila en la que la puntuación supera el máximo. Solo compara esos dos números y no juzga si esa puntuación corresponde a este ensayo: el plugin nunca ve el texto. |
-| ¿Por qué la regla del total aparece en `skipped` en lugar de informar de algo? | `ER-003` se entrega deliberadamente sin configurar. Su expresión apunta a un campo de relleno, `dimensionRef`, así que no suma nada y la regla se informa a sí misma en `skipped`. Indique los campos de dimensión de su propia rúbrica en `expression.fields`, o cambie a sumar las filas de detalle contra el total de la cabecera, y se ejecuta. El plugin no supone cómo se compone su total. |
+| ¿Cómo se calcula el total? | `ER-003` suma la celda `score` de cada fila de criterio y compara esa suma con el `totalScore` de la cabecera (tolerancia 0.01), e informa cuando difieren. No supone cómo divide sus dimensiones su rúbrica: usa la aritmética que puede leer. Cuando no hay columna de puntuación ni total de cabecera analizables, se informa en `skipped` en lugar de pasar en silencio. |
 | El mismo número de criterio aparece en dos filas de la rúbrica. | `ER-005` informa de un valor repetido en `criterionNo`, porque un duplicado hace que un criterio parezca registrado dos veces. Al comparar ignora los espacios en blanco. Puntuar una dimensión por bandas es una forma legítima: dé a cada banda su propio número, o desactive la regla. |
 | Un criterio tiene puntuación pero ninguna cita textual del escrito. | `ER-004` informa de esa fila: solo cuando `score` está relleno exige `evidenceQuote`. Comprueba que la celda de localización esté rellena, no que la cita provenga realmente de ese ensayo: una cita inventada pero verosímil pasa este plugin. |
 | Están vacíos tanto el nombre del criterio como su descripción de nivel. | `ER-001` exige al menos uno de `criterion` y `levelDesc` en una fila e informa de la fila en la que ambos están vacíos. Solo comprueba que uno de los dos esté relleno y no juzga si los criterios de la rúbrica son sólidos ni si sus descripciones de nivel son adecuadas. |
@@ -208,9 +210,9 @@ Todos los parámetros ajustables viven en el esquema Schemastery de `src/config.
 <details>
 <summary>Parámetros por regla (editar el paquete de reglas, no Config)</summary>
 
-- `ER-003` `expression` — **debe configurarse antes de que haga algo.** O bien nombre los campos de dimensión
-  (`{ "op": "sum", "fields": ["contentScore", "languageScore"] }`), o bien sume las líneas de detalle contra el
-  total de la cabecera; la expresión de fábrica apunta a un campo de relleno y no calcula nada.
+- `ER-003` `check` — la forma de fábrica suma el `score` de cada fila de criterio y lo compara con el
+  `totalScore` de la cabecera (tolerancia 0.01). Reapunte `field` / `headerField` en el paquete de reglas si su
+  hoja usa otros nombres de columna; sin columna de puntuación o total de cabecera analizables, se informa en `skipped`.
 - `ER-002` `leftField` / `rightField` / `relation` — la comparación, `score <= maxScore` por defecto.
 - `ER-004` `conditionField` / `requiredFields` — qué activa la exigencia de cita.
 
@@ -237,9 +239,9 @@ No. El plugin lee el contenido del documento que se pasa a su herramienta y no h
 </details>
 
 <details>
-<summary>¿Por qué `ER-003` está en `skipped`? ¿Se está omitiendo el total?</summary>
+<summary>¿Cómo se comprueba el total de la rúbrica?</summary>
 
-Está deliberadamente sin configurar, no se omite. «Qué filas suman el total» depende de cómo su rúbrica divida sus dimensiones (contenido / estructura / lengua / caligrafía, u otra), así que la expresión de fábrica apunta a un campo de relleno, `dimensionRef`, y **no calcula nada**; la regla se informa a sí misma en `skipped` en lugar de adivinar. Nombre sus campos de dimensión en `expression.fields`, o cambie a sumar las líneas contra el total de la cabecera, y la regla se ejecuta. **El plugin no supone cómo se compone su total.**
+`ER-003` suma la celda `score` de cada fila de criterio y compara esa suma con el `totalScore` de la cabecera, con una tolerancia de 0.01; una diferencia se informa como un `warn`. No supone cómo divide sus dimensiones su rúbrica: usa la aritmética que puede leer de la hoja. Cuando no hay columna de puntuación ni total de cabecera analizables, se informa en `skipped` con el motivo en lugar de pasar en silencio.
 
 </details>
 
@@ -266,7 +268,7 @@ No. Registra exactamente una herramienta, `essay_rubric_check`, y no aporta serv
 
 ## Solución de problemas
 
-- **`ER-003` se informa como skipped.** Su expresión sigue apuntando al campo de relleno. Configure los campos de dimensión o la forma de suma por líneas; el plugin no supondrá cómo se compone su total.
+- **`ER-003` se informa como skipped.** No se encontró una columna de puntuación ni un total de cabecera analizables. Reapunte `field` / `headerField` en el paquete de reglas a los nombres de columna de su hoja.
 - **`ER-004` dejó pasar una cita inventada.** Solo comprueba que la cita *exista*, nunca que aparezca en el ensayo; comparar exige el ensayo, que el plugin no ve.
 - **`ER-004` se dispara en un criterio que no necesita cita.** Desactive la regla o separe ese criterio en una rúbrica propia.
 - **`ER-002` se dispara con una puntuación igual al máximo.** La igualdad está permitida; un hallazgo significa que la puntuación es mayor.
@@ -280,7 +282,7 @@ No. Registra exactamente una herramienta, `essay_rubric_check`, y no aporta serv
 - **Ve la hoja de rúbrica, nunca el ensayo.** `ER-002` solo compara dos números y no puede juzgar si una puntuación corresponde al escrito; `ER-004` solo comprueba que la celda de localización esté rellena y no puede verificar la cita. Estos son los límites de capacidad más importantes del plugin.
 - **Sin veredicto de cumplimiento, sin imputación de responsabilidad, sin sustituir al revisor.** El informe enumera diferencias que puede señalar en el material y siempre lleva el descargo; la conclusión pertenece a quien corrige y a la gestión de calidad de la corrección.
 - **El estado de las citas es por regla y la mayoría de los artículos no se obtuvo.** El paquete declara «el texto del artículo no se obtuvo» en cada `excerpt` y limita la gravedad según la evidencia: `derived-from-principle` en `warn`, `institutional-configuration` en `info`, y solo `direct` puede llevar `error`. Una prueba afirma que ninguna regla reclama una cita que no tiene; cuando tenga el artículo real, sustituya el `excerpt` y eleve `kind` a `direct`.
-- **`ER-003` no calcula ningún total por defecto.** La expresión de fábrica apunta al campo de relleno `dimensionRef`; sin configuración no hay comprobación del total, y la regla lo dice en `skipped` en lugar de pasar en silencio.
+- **`ER-003` solo comprueba la aritmética que puede leer.** Suma las puntuaciones de las filas y las compara con el total de la cabecera (tolerancia 0.01); una hoja cuya columna de puntuación o total de cabecera no se pueda analizar lo deja en `skipped` en lugar de pasar en silencio.
 - **Una lista vacía de problemas nunca significa «no hay nada mal».** Toda comprobación que no pudo ejecutarse aparece en `skipped` con su motivo; una regla cuya lista de requisitos no está configurada se informa en `skipped` en vez de pasar.
 - **Validación al cargar.** Un paquete cuyo extracto tenga menos de ocho caracteres o cuya gravedad exceda su tipo de base falla al cargar en lugar de producir un informe con apariencia de solidez.
 - **Solo lectura y local.** Lee el archivo de entrada y nunca reescribe el original; no hay peticiones de red, telemetría ni llamadas al modelo.

@@ -48,7 +48,7 @@ Built for teaching researchers, Chinese-language teachers, and marking teams: ex
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-flow-v5-light.svg" width="100%" alt="dsh-essay-rubric-check structure: a rubric sheet with its student, rubricVersion, totalScore and fullScore header fields, three criterion rows and the 2026.1 rule pack; pins 1–5 sit on the student, criterionNo, score, criterion and evidenceQuote cells, and pin 6 sits on the rule pack's ER-003 expression; each pin opens a card on the right with the rule, severity, scope and a row + column locator; ER-003's expression still points at the placeholder dimensionRef, so nothing is summed and it is listed in skipped; the report band keeps issues[] and skipped[] apart and leaves the verdict to the reviewer.">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-essay-rubric-check/main/docs/assets/dsh-essay-rubric-check-flow-v5-light.svg" width="100%" alt="dsh-essay-rubric-check structure: a rubric sheet with its student, rubricVersion, totalScore and fullScore header fields, three criterion rows and the 2026.1 rule pack; pins 1–5 sit on the student, criterionNo, score, criterion and evidenceQuote cells, and pin 6 sits on the rule pack's ER-003 expression; each pin opens a card on the right with the rule, severity, scope and a row + column locator; ER-003's expression sums the row scores and compares them with the header total; the report band keeps issues[] and skipped[] apart and leaves the verdict to the reviewer.">
 </picture>
 
 ## Three-step setup
@@ -85,7 +85,7 @@ Built for teaching researchers, Chinese-language teachers, and marking teams: ex
    node samples/quickstart/run.mjs
    ```
 
-   The `ER-001-unsafe.json` sample is expected to produce 1 warn and 1 skipped (`ER-003` is unconfigured; see FAQ).
+   The `ER-001-unsafe.json` sample is expected to produce 1 warn and 0 skipped (`ER-003` sums the row scores and compares them with the header total, which is correct in this sample; see FAQ).
 
 **Uninstall**: `dsh plugin --profile web remove dsh-essay-rubric-check` (or remove the row from the profile patch).
 
@@ -112,7 +112,7 @@ The tool is named `essay_rubric_check`. It reads a rubric sheet shaped as "stude
 |---|---|---|---|
 | `ER-001` | the criterion and its level description are recorded | warn | principle |
 | `ER-002` | a score does not exceed the criterion's maximum | warn | principle |
-| `ER-003` | the criteria total the rubric score (unconfigured by default) | warn | principle |
+| `ER-003` | the criteria scores total the rubric score (row scores summed against the header total) | warn | principle |
 | `ER-004` | a scored criterion leaves a quoted excerpt | warn | principle |
 | `ER-005` | criterion numbers are unique | warn | principle |
 | `ER-006` | the sheet names its student and rubric version | warn | principle |
@@ -153,7 +153,7 @@ The tool is named `essay_rubric_check`. It reads a rubric sheet shaped as "stude
 | You ask | What it answers |
 |---|---|
 | One criterion carries a score above the maximum written for it. What happens? | `ER-002` compares `score` with `maxScore` and reports the row where the score exceeds the maximum. It only compares the two numbers, and it does not judge whether that score suits this essay: the plugin never sees the writing. |
-| Why does the total rule appear in `skipped` instead of reporting anything? | `ER-003` ships deliberately unconfigured. Its expression points at a placeholder field, `dimensionRef`, so nothing is added up and the rule reports itself in `skipped`. Name your rubric's own dimension fields in `expression.fields`, or switch to summing the detail rows against the header total, and it runs. The plugin will not assume how your total is composed. |
+| How does the total rule work out the total? | `ER-003` sums the `score` cell of every criterion row and compares that sum with the header's `totalScore` (tolerance 0.01), reporting the sheet when they differ. It does not assume how your rubric divides its dimensions — it only uses the arithmetic it can read. When no score column or header total is parsable, it reports itself in `skipped` instead of passing silently. |
 | The same criterion number is used on two rows of the rubric. | `ER-005` reports a repeated value in `criterionNo`, because a duplicate makes a criterion look registered twice. It ignores whitespace when comparing. Scoring one dimension in bands is a legitimate shape: give each band its own number, or disable the rule. |
 | A criterion has a score but no quoted excerpt from the writing. | `ER-004` reports that row: only where `score` is filled does it require `evidenceQuote`. It checks that the locating cell is filled, not that the quotation really comes from that essay — a plausible invented quotation passes this plugin. |
 | Both the criterion name and its level description are blank. | `ER-001` requires at least one of `criterion` and `levelDesc` on a row and reports the row where both are empty. It only checks that one of them is filled, and does not judge whether the rubric's criteria are sound or its level descriptions apt. |
@@ -210,9 +210,9 @@ Every tunable lives in the Schemastery schema in `src/config.ts`, so it can be c
 <details>
 <summary>Rule-level parameters (edit the rule pack, not Config)</summary>
 
-- `ER-003` `expression` — **must be configured before it does anything.** Either name your dimension fields
-  (`{ "op": "sum", "fields": ["contentScore", "languageScore"] }`) or sum the detail lines against a header
-  total; the shipped expression points at a placeholder and computes nothing.
+- `ER-003` `check` — the shipped form sums every criterion row's `score` and compares that sum with the header
+  `totalScore` (tolerance 0.01). Repoint `field` / `headerField` in the rule pack if your sheet names those columns
+  differently; when no score column or header total is parsable, the rule reports itself in `skipped`.
 - `ER-002` `leftField` / `rightField` / `relation` — the comparison, `score <= maxScore` by default.
 - `ER-004` `conditionField` / `requiredFields` — what triggers the quotation requirement.
 
@@ -239,9 +239,9 @@ No. The plugin reads the document content passed to its tool and makes no networ
 </details>
 
 <details>
-<summary>Why is `ER-003` in `skipped`? Is the total being missed?</summary>
+<summary>How is the rubric total checked?</summary>
 
-It is deliberately unconfigured, not missed. "Which rows sum to the total" depends on how your rubric divides its dimensions (content / structure / language / handwriting, or something else), so the shipped expression points at a placeholder field, `dimensionRef`, and **computes nothing**; the rule reports itself in `skipped` instead of guessing. Name your dimension fields in `expression.fields`, or switch to a line-sum against the header total, and the rule runs. **The plugin will not assume your total's composition.**
+`ER-003` sums the `score` cell of every criterion row and compares that sum with the header's `totalScore`, with a tolerance of 0.01; a mismatch is reported as one `warn`. It does not assume how your rubric divides its dimensions — it uses the arithmetic it can read from the sheet. When no score column or header total is parsable, it reports itself in `skipped` with the reason instead of passing silently.
 
 </details>
 
@@ -268,7 +268,7 @@ No. It registers exactly one tool, `essay_rubric_check`, and provides no service
 
 ## Troubleshooting
 
-- **`ER-003` reports itself as skipped.** Its expression still points at the placeholder field. Configure the dimension fields or the line-sum form — the plugin will not assume your total's composition.
+- **`ER-003` reports itself as skipped.** No parsable score column or header total was found. Point `field` / `headerField` in `rules/essay-rubric-check.yaml` at your sheet's column names.
 - **`ER-004` passed an invented quotation.** It checks that a quotation is *present*, never that it appears in the essay. Comparing needs the essay, which the plugin does not see.
 - **`ER-004` fires on a criterion that needs no quotation.** Disable the rule, or split that criterion into a rubric of its own.
 - **`ER-002` fires on a score equal to the maximum.** Equality is allowed; a finding means the score is larger.
@@ -282,7 +282,7 @@ No. It registers exactly one tool, `essay_rubric_check`, and provides no service
 - **It sees the rubric sheet, never the essay.** `ER-002` only compares two numbers and cannot judge whether a score suits the writing; `ER-004` only checks that the locating cell is filled and cannot verify the quotation. These are the plugin's most important capability limits.
 - **No compliance verdict, no liability finding, no replacement for the reviewer.** The report lists differences it can point to in the material and always carries the disclaimer; the conclusion belongs to the grader and to marking-quality management.
 - **Excerpt status is per rule, and most clauses were not obtained.** The pack states “the clause text was not obtained” in each `excerpt` and caps severity by evidence: `derived-from-principle` at `warn`, `institutional-configuration` at `info`, and only `direct` may carry `error`. A test asserts that no rule claims a quotation it does not have; when the real clause is in hand, replace the `excerpt` and raise `kind` to `direct`.
-- **`ER-003` computes no total by default.** The shipped expression points at the placeholder field `dimensionRef`; without configuration there is no total check, and the rule says so in `skipped` instead of passing silently.
+- **`ER-003` checks only the arithmetic it can read.** It sums the row scores and compares them with the header total (tolerance 0.01); a sheet whose score column or header total cannot be parsed puts it in `skipped` instead of passing silently.
 - **An empty issue list is never "nothing is wrong".** Every check that could not run appears in `skipped` with its reason; a rule whose required list is unset reports itself in `skipped` rather than passing.
 - **Load-time validation.** A pack whose excerpt is shorter than eight characters or whose severity outruns its basis kind fails on load instead of producing a confident-looking report.
 - **Read-only and local.** It reads the input file and never writes back to the original; there are no network requests, no telemetry, and no model calls.
