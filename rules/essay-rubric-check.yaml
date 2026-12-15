@@ -34,7 +34,7 @@ version: "2026.1"
 
 rules:
   - id: ER-001
-    title: 每个评分项都应填写名称与等级描述
+    title: 每个评分项至少应填写名称或等级描述
     severity: warn
     basis:
       document: 《普通高中语文课程标准》
@@ -47,7 +47,7 @@ rules:
         check:
           kind: presenceAny
           fields: ["criterion","levelDesc"]
-          fix: 补填评分项与等级描述；本条只核对是否填写，不判断量表是否合理
+          fix: 至少补填评分项或等级描述；本条只核对是否至少填写一项，不判断量表是否合理
     note: >-
       量表评分的**可复核性**来自"这一项按什么标准给几分"：
       缺少等级描述，分数就成了评分者的自由裁量。本次未取得明文条号，故封顶 warn。

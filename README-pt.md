@@ -204,7 +204,7 @@ Todos os parâmetros ajustáveis ficam no esquema Schemastery de `src/config.ts`
 | `disabledRules` | string[] | `[]` | Ids de regras a desativar; cada uma aparece em `skipped` |
 | `onlyRules` | string[] | `[]` | Executar apenas estas regras; vazio executa todas |
 | `skipNotes` | string | `""` | Nota acrescentada a cada motivo de `skipped` |
-| `timeoutMs` | number | `120000` | Orçamento de tempo limite cooperativo da ferramenta |
+| `maxBytes` | number | `20971520` | Limite de bytes para arquivos de material e regras |
 
 <details>
 <summary>Parâmetros por regra (editar o pacote de regras, não o Config)</summary>
@@ -297,7 +297,7 @@ Não. Registra exatamente uma ferramenta, `essay_rubric_check`, e não fornece s
 
 | Superfície | Estado |
 |---|---|
-| Harness | Intervalo de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — verificado para aceitar tanto `0.2.0-rc.2` como `0.2.1-rc.2`. **`engines.dsh` é declarado como `>=0.2.1-0 <0.3.0`** e o host aplica-o desde 0.2.1 |
+| Harness | Intervalo de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — verificado para aceitar tanto `0.2.0-rc.2` como `0.2.1-rc.2`. **`engines.dsh` é declarado como `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`** e o host aplica-o desde 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | Todas (ESM puro; sem código nativo, sem rede, sem chamada ao modelo) |
 | Modo de ferramenta | Funciona em `native` e `ptc`; para verificar várias folhas em lote use `ptc`, assim o custo do esquema é pago uma vez |
