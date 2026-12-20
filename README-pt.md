@@ -6,7 +6,7 @@
 
 # dsh-essay-rubric-check
 
-Versão atual `0.2.21`。
+Versão atual `0.2.22`。
 
 **Transforme uma folha de rubrica de redação em uma lista ponto a ponto do que não fecha: qual linha, qual coluna, o que falta e como corrigir.**
 

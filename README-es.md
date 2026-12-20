@@ -6,7 +6,7 @@
 
 # dsh-essay-rubric-check
 
-Versión actual `0.2.21`。
+Versión actual `0.2.22`。
 
 **Convierte una hoja de rúbrica de ensayo en una lista punto por punto de lo que no cuadra: qué fila, qué columna, qué falta y cómo corregirlo.**
 

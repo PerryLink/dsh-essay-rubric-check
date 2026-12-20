@@ -6,7 +6,7 @@
 
 # dsh-essay-rubric-check
 
-Current version `0.2.21`.
+Current version `0.2.22`.
 
 **Turn one essay rubric sheet into a point-by-point list of what is inconsistent — which row, which field, what is missing, and how to fix it.**
 
