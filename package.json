@@ -1,7 +1,7 @@
 {
   "name": "dsh-essay-rubric-check",
   "version": "0.2.23",
-  "description": "作文量表评分核对（按评分项、原文定位与分值算术核对评分自洽，仅提示差异，不作出定性结论）",
+  "description": "作文量表评分核对插件：按评分项齐备性、分值上限、总分算术合计与原文定位核对评分表自洽性并定位差异。",
   "type": "module",
   "main": "lib/index.mjs",
   "types": "lib/index.d.mts",
@@ -26,6 +26,7 @@
     "rules",
     "CHANGELOG.md",
     "SECURITY.md",
+    "docs/*.md",
     "docs/assets/quickstart.png",
     "docs/assets/dsh-essay-rubric-check-tool-card-2026-12-13.png",
     "samples",
