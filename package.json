@@ -1,6 +1,6 @@
 {
   "name": "dsh-essay-rubric-check",
-  "version": "0.2.23",
+  "version": "0.2.24",
   "description": "作文量表评分核对插件：按评分项齐备性、分值上限、总分算术合计与原文定位核对评分表自洽性并定位差异。",
   "type": "module",
   "main": "lib/index.mjs",
