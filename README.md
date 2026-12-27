@@ -5,7 +5,7 @@
 [English](README-en.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 纯离线本地只读插件
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · 纯离线本地只读插件
 <!-- automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -60,6 +60,11 @@ node samples/quickstart/run.mjs
 请用 essay_rubric_check 核对 samples/quickstart/input/ER-001-unsafe.json 这份作文评分表。
 ```
 
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
+
 ## 核心能力
 
 - **6 条评分表自洽规则（`ER-001`–`ER-006`）**：覆盖评分项/等级描述填写、单项得分上限校验（`score <= maxScore`）、明细行得分求和与表头 `totalScore` 核对（容差 `0.01`）、已打分项原文定位必填、评分项序号唯一以及表头学生与量表版本声明。
@@ -109,7 +114,7 @@ node samples/quickstart/run.mjs
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.4.0-alpha.1 <0.5.0-0`
+- **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
 - **Node.js**：`>=24.9.0 <25`（纯 ESM 模块）
 - **参考依据**：《普通高中语文课程标准》、《普通高等学校招生全国统一考试评卷工作规定》
 
