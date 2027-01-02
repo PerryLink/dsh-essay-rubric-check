@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Essay rubric check",
-    "description": "Turn one essay rubric sheet into a point-by-point list of what is inconsistent — which row, which field, what is missing, and how to fix it."
+    "description": "Turn one essay rubric sheet into a point-by-point list of what is inconsistent — which row, which field, what is missing, and how to fix it.",
+    "detail": "docs/MARKET-en.md"
   }
 }
